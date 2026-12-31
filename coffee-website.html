@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  
+  <title>Ella's Coffee | Demo website</title>
+  <meta name="description" content="Discover freshly roasted specialty coffee, handcrafted espresso drinks, and cozy cafe vibes at Ella's Coffee. Order coffee beans online or visit our shop.">
+  <meta name="keywords" content="specialty coffee, artisan coffee shop, fresh coffee beans, espresso bar, Ella's Coffee">
+
+
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+
+  
+  <link rel="stylesheet" href="coffee-website.css">
+  <script src="coffee.js" defer></script>
+</head>
+<body>
+
+  
+  <header>
+    <a href="#" class="logo">Ella's<span>Coffee</span></a>
+    <nav>
+      <ul>
+        <li><a href="#menu">Menu & Beans</a></li>
+        <li><a href="#about">Our Story</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#visit">Visit Us</a></li>
+      </ul>
+    </nav>
+    <button class="cart-btn" onclick="toggleCart()">
+       Cart (<span id="cart-count">0</span>)
+    </button>
+  </header>
+
+  
+  <section class="hero">
+    <div class="hero-content">
+      <span class="badge">Small-Batch • Ethically Sourced</span>
+      <h1>Crafted for Those Who Truly Love Coffee</h1>
+      <p>From single-origin roasted beans to velvety micro-foam espresso, experience warmth and precision in every single cup.</p>
+      <a href="#menu" class="btn-primary">Explore Menu & Beans</a>
+    </div>
+  </section>
+
+  
+  <section id="menu">
+    <div class="section-header">
+      <h2> Menu & Roast Shop</h2>
+      <p>Filter by category or add freshly roasted drinks directly to your order.</p>
+    </div>
+
+    <div class="filter-tabs">
+      <button class="tab-btn active" onclick="filterMenu('all', this)">All Items</button>
+      <button class="tab-btn" onclick="filterMenu('hot', this)">Hot Espresso</button>
+      <button class="tab-btn" onclick="filterMenu('iced', this)">Iced Brews</button>
+      <button class="tab-btn" onclick="filterMenu('beans', this)">Whole Beans</button>
+    </div>
+
+    <div class="menu-grid">
+      <div class="menu-card" data-category="hot">
+        <img src="https://unsplash.com" alt="Caramel Silk Cappuccino with latte art">
+        <div class="card-body">
+          <div>
+            <div class="card-top">
+              <h3>Caramel Silk Cappuccino</h3>
+              <span class="price">$4.75</span>
+            </div>
+            <p>Double-shot house espresso topped with steamed oat milk and house-made salted caramel.</p>
+          </div>
+          <button class="add-btn" onclick="addToCart('Caramel Silk Cappuccino', 4.75)">+ Add to Order</button>
+        </div>
+      </div>
+
+    
+      <div class="menu-card" data-category="iced">
+        <img src="https://unsplash.com" alt="Iced Vanilla Cold Brew coffee">
+        <div class="card-body">
+          <div>
+            <div class="card-top">
+              <h3>Vanilla Cold Brew</h3>
+              <span class="price">$5.25</span>
+            </div>
+            <p>Steeped for 18 hours for ultra-smooth chocolate notes, finished with Madagascar vanilla cream.</p>
+          </div>
+          <button class="add-btn" onclick="addToCart('Vanilla Cold Brew', 5.25)">+ Add to Order</button>
+        </div>
+      </div>
+
+      
+      <div class="menu-card" data-category="beans">
+        <img src="https://unsplash.com" alt="Freshly roasted Ethiopia Yirgacheffe coffee beans">
+        <div class="card-body">
+          <div>
+            <div class="card-top">
+              <h3>Ethiopia Yirgacheffe (340g)</h3>
+              <span class="price">$18.50</span>
+            </div>
+            <p>Light-medium roast whole beans featuring bright jasmine, bergamot, and sweet berry notes.</p>
+          </div>
+          <button class="add-btn" onclick="addToCart('Ethiopia Yirgacheffe (340g)', 18.50)">+ Add to Order</button>
+        </div>
+      </div>
+
+      
+      <div class="menu-card" data-category="hot">
+        <img src="https://unsplash.com" alt="Artisan Dark Mocha cup">
+        <div class="card-body">
+          <div>
+            <div class="card-top">
+              <h3>Artisan Dark Mocha</h3>
+              <span class="price">$5.00</span>
+            </div>
+            <p>70% single-origin dark chocolate melted into rich espresso and velvety steamed milk.</p>
+          </div>
+          <button class="add-btn" onclick="addToCart('Artisan Dark Mocha', 5.00)">+ Add to Order</button>
+        </div>
+      </div>
+
+      
+      <div class="menu-card" data-category="iced">
+        <img src="https://unsplash.com" alt="Brown Sugar Oat Iced Espresso">
+        <div class="card-body">
+          <div>
+            <div class="card-top">
+              <h3>Brown Sugar Oat Espresso</h3>
+              <span class="price">$5.50</span>
+            </div>
+            <p>Shaken blonde espresso with cinnamon, toasted brown sugar syrup, and creamy oat milk.</p>
+          </div>
+          <button class="add-btn" onclick="addToCart('Brown Sugar Oat Espresso', 5.50)">+ Add to Order</button>
+        </div>
+      </div>
+
+      
+      <div class="menu-card" data-category="beans">
+        <img src="https://unsplash.com" alt="Dark roast espresso coffee beans">
+        <div class="card-body">
+          <div>
+            <div class="card-top">
+              <h3>Midnight Espresso Blend</h3>
+              <span class="price">$17.00</span>
+            </div>
+            <p>Full-bodied dark roast crafted for thick crema with roasted hazelnut and cocoa undertones.</p>
+          </div>
+          <button class="add-btn" onclick="addToCart('Midnight Espresso Blend', 17.00)">+ Add to Order</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+ <br><br> <section id="about">
+      <div class="about-text">
+        <span class="badge">Our Craft</span>
+        <h2>Roasted Weekly, Brewed With Intention</h2>
+        <p>We partner directly with family-owned farms to source high-altitude Arabica beans. Every batch is roasted in small quantities to lock in natural sweetness and aroma.</p>
+        <p>Whether you're stopping in for your morning coffee or brewing at home, our goal is simple: zero bitterness, pure flavor.</p>
+        <a href="#visit" class="btn-primary">Find Our Cafe</a>
+      </div>
+  </section>
+
+   <section id="reviews">
+    <div class="section-header">
+      <h2>Loved by Coffee Lovers</h2>
+      <p>What regulars and home baristas say about Ella's Coffee.</p>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"The Ethiopia Yirgacheffe beans completely changed my morning pour-over routine. Fresh, aromatic, and zero bitterness."</p>
+        <div class="reviewer">— Amara K., Home Barista</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"Hands down the best Brown Sugar Oat Espresso in town. The atmosphere is warm, cozy, and perfect for remote work."</p>
+        <div class="reviewer">— Daniel M., Product Designer</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"Fast local delivery on coffee bags and the baristas genuinely care about craft. Truly a 10/10 experience."</p>
+        <div class="reviewer">— Sarah L., Regular Guest</div>
+      </div>
+    </div>
+  </section>
+
+  
+  <footer id="visit">
+    <div class="footer-grid">
+      <div>
+        <h3>Ella's Coffee</h3>
+        <p>Small-batch specialty coffee roasters & neighborhood espresso bar.</p>
+      </div>
+      <div>
+        <h3>Opening Hours</h3>
+        <p>Mon – Fri: 7:00 AM – 7:00 PM</p>
+        <p>Sat – Sun: 8:00 AM – 8:00 PM</p>
+      </div>
+      <div>
+        <h3>Contact and visit</h3>
+        <p>142 Roastery Lane, Artisan District</p>
+        <p>Email:ellamuojekwu10@gmail.com</p>
+      </div>
+    </div>
+    <p>Contact developer</p><p>Whatsapp:+234(0)70456985 </p><p>Email: ellamuojekwu10@gmail.com</p>
+    <div class="copyright">
+      © 2026 Ella's Coffee • Portfolio Concept Design
+    </div>
+  </footer>
+
+  
+  <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+  <aside class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <h3>Your Order</h3>
+      <button class="close-cart" onclick="toggleCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <p style="color: #6E6259;">Your cart is empty.</p>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total:</span>
+        <span id="cart-total">$0.00</span>
+      </div>
+      <button class="btn-primary" style="width: 100%;" onclick="checkout()">Checkout Order</button>
+    </div>
+  </aside>
+
+  <!-- Link to JavaScript File -->
+  <script src="script.js"></script>
+</body>
+</html>
